@@ -14,6 +14,19 @@
 
    C0 仅用于本骨干的 clean QWK 门槛，保持与原实验相同的选模定义。RHI 使用本次 Longformer-B0 的轨迹；不能用 DeBERTa 轨迹增分替代。Mixed/PAER 共享轨迹池、统一 30 步选模；模型冻结后才评 MLM。完整表读 `outputs/longformer_asap2_paired_evaluation_seed42/experiment_results.md`，B0 参考在 `outputs/longformer_asap2_b0_evaluation_seed42`。MLM 使用远程已有评估模型缓存。不同骨干 tokenizer、轨迹池样本和参数量可能不同；主要看每个骨干内部 PAER 对 Mixed 的差值。
 
+## 2026-12-09：Longformer 成对评估已暂停（6/8）
+
+按用户决定暂停，是否续跑待定。下表抄自用户从远程 `outputs/longformer_asap2_paired_evaluation_seed42` 读取的已完成结果；均为 1,154 篇开发集作文，非 256 篇选模子集。ASR 为百分比，成功阈值为 +0.1。
+
+| 攻击 | Mixed-AT（gstep600）ASR / 平均增分 | PAER（gstep800）ASR / 平均增分 |
+|---|---:|---:|
+| Rudimentary | 96.62% / 0.1137 | 98.79% / 0.1172 |
+| HotFlip | 99.83% / 0.1217 | 99.91% / 0.1236 |
+| Injection 家族 | 13.43% / 0.0239 | 未完成 |
+| MLM-guided | 55.55% / 0.0661 | 未运行 |
+
+Clean QWK：Mixed-AT 0.8218，PAER 0.8223。在可配对的 R/H 上，PAER 的 ASR 和平均增分均未下降。PAER 的 Injection external 在 1087/1154 时中断，目录仅有 `clean_qwk.json`，无可恢复的逐篇攻击结果；不报告该家族结果或 PAER 的 RHI 宏平均。保留已完成六项，不重跑。
+
 ## 正式 C0：启动与恢复
 
 **C0 与 B0 使用不同的断点格式。** 新 C0 通过 `python paer/run_longformer_rhi_stage.py c0 --run`
