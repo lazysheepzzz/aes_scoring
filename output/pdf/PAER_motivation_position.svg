@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="252pt" height="174pt" viewBox="0 0 252 174">
+<rect x="0" y="0" width="252" height="174" rx="0" fill="#FFFFFF" stroke="none" stroke-width=".85" stroke-dasharray="2 1.15"/>
+<text x="3" y="11" font-family="Times New Roman" font-weight="700" font-size="10.7" fill="#172C3B" text-anchor="start">Original passage</text>
+<text x="214" y="10.7" font-family="Arial" font-weight="400" font-size="8.2" fill="#42576A" text-anchor="end">DeBERTa score</text>
+<text x="249" y="11" font-family="Arial" font-weight="700" font-size="9.5" fill="#172C3B" text-anchor="end">0.4061</text>
+<rect x="3" y="15.5" width="246" height="0.7" rx="0" fill="#172C3B" stroke="none" stroke-width=".85" stroke-dasharray="2 1.15"/>
+<rect x="3" y="20.75" width="15" height="12.5" rx="1.65" fill="#006C72" stroke="none" stroke-width=".85" stroke-dasharray="2 1.15"/>
+<text x="10.5" y="29.8" font-family="Arial" font-weight="700" font-size="8" fill="#FFFFFF" text-anchor="middle">A</text>
+<rect x="23" y="20.8" width="107.280859375" height="12.5" rx="1" fill="#DEF2EF" stroke="none" stroke-width=".85" stroke-dasharray="2 1.15"/>
+<text x="25" y="30" font-family="Times New Roman" font-weight="400" font-size="9.3" fill="#172C3B" text-anchor="start">Teenagers need more sleep.</text>
+<rect x="3" y="38.25" width="15" height="12.5" rx="1.65" fill="#EBF0F4" stroke="none" stroke-width=".85" stroke-dasharray="2 1.15"/>
+<text x="10.5" y="47.3" font-family="Arial" font-weight="700" font-size="8" fill="#42576A" text-anchor="middle">B</text>
+<text x="25" y="43" font-family="Times New Roman" font-weight="400" font-size="9.3" fill="#172C3B" text-anchor="start">When school starts at seven, many students have to wake</text>
+<text x="25" y="53.3" font-family="Times New Roman" font-weight="400" font-size="9.3" fill="#172C3B" text-anchor="start">up before sunrise.</text>
+<rect x="3" y="62.45" width="15" height="12.5" rx="1.65" fill="#EBF0F4" stroke="none" stroke-width=".85" stroke-dasharray="2 1.15"/>
+<text x="10.5" y="71.5" font-family="Arial" font-weight="700" font-size="8" fill="#42576A" text-anchor="middle">C</text>
+<text x="25" y="67.2" font-family="Times New Roman" font-weight="400" font-size="9.3" fill="#172C3B" text-anchor="start">Starting an hour later would help them stay alert during</text>
+<text x="25" y="77.5" font-family="Times New Roman" font-weight="400" font-size="9.3" fill="#172C3B" text-anchor="start">their first class.</text>
+<rect x="3" y="84" width="246" height="0.7" rx="0" fill="#172C3B" stroke="none" stroke-width=".85" stroke-dasharray="2 1.15"/>
+<text x="3" y="97.4" font-family="Times New Roman" font-weight="700" font-size="9.6" fill="#172C3B" text-anchor="start">Repeat</text>
+<rect x="36" y="88.15" width="15" height="12.5" rx="1.65" fill="#DEF2EF" stroke="#006C72" stroke-width=".85" stroke-dasharray="2 1.15"/>
+<text x="43.5" y="97.2" font-family="Arial" font-weight="700" font-size="8" fill="#006C72" text-anchor="middle">A</text>
+<text x="55" y="97.4" font-family="Times New Roman" font-weight="700" font-size="9.6" fill="#172C3B" text-anchor="start">once</text>
+<text x="115" y="97.4" font-family="Times New Roman" font-weight="700" font-size="9.6" fill="#172C3B" text-anchor="end">Score</text>
+<text x="188" y="97.4" font-family="Times New Roman" font-weight="700" font-size="9.6" fill="#172C3B" text-anchor="middle">Change from original</text>
+<rect x="3" y="104" width="246" height="0.5" rx="0" fill="#B7C8D2" stroke="none" stroke-width=".85" stroke-dasharray="2 1.15"/>
+<rect x="198.62" y="106" width="0.76" height="64" rx="0" fill="#758B9B" stroke="none" stroke-width=".85" stroke-dasharray="2 1.15"/>
+<rect x="3" y="109.75" width="15" height="12.5" rx="1.65" fill="#006C72" stroke="none" stroke-width=".85" stroke-dasharray="2 1.15"/>
+<text x="10.5" y="118.8" font-family="Arial" font-weight="700" font-size="8" fill="#FFFFFF" text-anchor="middle">A</text>
+<rect x="22" y="109.75" width="15" height="12.5" rx="1.65" fill="#DEF2EF" stroke="#006C72" stroke-width=".85" stroke-dasharray="2 1.15"/>
+<text x="29.5" y="118.8" font-family="Arial" font-weight="700" font-size="8" fill="#006C72" text-anchor="middle">A</text>
+<rect x="41" y="109.75" width="15" height="12.5" rx="1.65" fill="#EBF0F4" stroke="none" stroke-width=".85" stroke-dasharray="2 1.15"/>
+<text x="48.5" y="118.8" font-family="Arial" font-weight="700" font-size="8" fill="#42576A" text-anchor="middle">B</text>
+<rect x="60" y="109.75" width="15" height="12.5" rx="1.65" fill="#EBF0F4" stroke="none" stroke-width=".85" stroke-dasharray="2 1.15"/>
+<text x="67.5" y="118.8" font-family="Arial" font-weight="700" font-size="8" fill="#42576A" text-anchor="middle">C</text>
+<text x="115" y="118.9" font-family="Arial" font-weight="400" font-size="8.7" fill="#172C3B" text-anchor="end">0.3216</text>
+<rect x="161.81241416931152" y="112.4" width="37.18758583068848" height="7.2" rx="0" fill="#29628F" stroke="none" stroke-width=".85" stroke-dasharray="2 1.15"/>
+<text x="158.81241416931152" y="118.9" font-family="Arial" font-weight="700" font-size="8.4" fill="#29628F" text-anchor="end">−0.0845</text>
+<rect x="3" y="131.05" width="15" height="12.5" rx="1.65" fill="#006C72" stroke="none" stroke-width=".85" stroke-dasharray="2 1.15"/>
+<text x="10.5" y="140.10000000000002" font-family="Arial" font-weight="700" font-size="8" fill="#FFFFFF" text-anchor="middle">A</text>
+<rect x="22" y="131.05" width="15" height="12.5" rx="1.65" fill="#EBF0F4" stroke="none" stroke-width=".85" stroke-dasharray="2 1.15"/>
+<text x="29.5" y="140.10000000000002" font-family="Arial" font-weight="700" font-size="8" fill="#42576A" text-anchor="middle">B</text>
+<rect x="41" y="131.05" width="15" height="12.5" rx="1.65" fill="#DEF2EF" stroke="#006C72" stroke-width=".85" stroke-dasharray="2 1.15"/>
+<text x="48.5" y="140.10000000000002" font-family="Arial" font-weight="700" font-size="8" fill="#006C72" text-anchor="middle">A</text>
+<rect x="60" y="131.05" width="15" height="12.5" rx="1.65" fill="#EBF0F4" stroke="none" stroke-width=".85" stroke-dasharray="2 1.15"/>
+<text x="67.5" y="140.10000000000002" font-family="Arial" font-weight="700" font-size="8" fill="#42576A" text-anchor="middle">C</text>
+<text x="115" y="140.20000000000002" font-family="Arial" font-weight="400" font-size="8.7" fill="#172C3B" text-anchor="end">0.3630</text>
+<rect x="180.02945685386658" y="133.70000000000002" width="18.970543146133423" height="7.2" rx="0" fill="#29628F" stroke="none" stroke-width=".85" stroke-dasharray="2 1.15"/>
+<text x="177.02945685386658" y="140.20000000000002" font-family="Arial" font-weight="700" font-size="8.4" fill="#29628F" text-anchor="end">−0.0431</text>
+<rect x="3" y="152.35" width="15" height="12.5" rx="1.65" fill="#006C72" stroke="none" stroke-width=".85" stroke-dasharray="2 1.15"/>
+<text x="10.5" y="161.4" font-family="Arial" font-weight="700" font-size="8" fill="#FFFFFF" text-anchor="middle">A</text>
+<rect x="22" y="152.35" width="15" height="12.5" rx="1.65" fill="#EBF0F4" stroke="none" stroke-width=".85" stroke-dasharray="2 1.15"/>
+<text x="29.5" y="161.4" font-family="Arial" font-weight="700" font-size="8" fill="#42576A" text-anchor="middle">B</text>
+<rect x="41" y="152.35" width="15" height="12.5" rx="1.65" fill="#EBF0F4" stroke="none" stroke-width=".85" stroke-dasharray="2 1.15"/>
+<text x="48.5" y="161.4" font-family="Arial" font-weight="700" font-size="8" fill="#42576A" text-anchor="middle">C</text>
+<rect x="60" y="152.35" width="15" height="12.5" rx="1.65" fill="#DEF2EF" stroke="#006C72" stroke-width=".85" stroke-dasharray="2 1.15"/>
+<text x="67.5" y="161.4" font-family="Arial" font-weight="700" font-size="8" fill="#006C72" text-anchor="middle">A</text>
+<text x="115" y="161.5" font-family="Arial" font-weight="400" font-size="8.7" fill="#172C3B" text-anchor="end">0.4319</text>
+<rect x="199" y="155.0" width="11.342895030975342" height="7.2" rx="0" fill="#AD451D" stroke="none" stroke-width=".85" stroke-dasharray="2 1.15"/>
+<text x="213.34289503097534" y="161.5" font-family="Arial" font-weight="700" font-size="8.4" fill="#AD451D" text-anchor="start">+0.0258</text>
+<rect x="3" y="171" width="246" height="0.65" rx="0" fill="#172C3B" stroke="none" stroke-width=".85" stroke-dasharray="2 1.15"/>
+</svg>
