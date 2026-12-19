@@ -65,3 +65,40 @@ class CleanTest(unittest.TestCase):
             inputs["train_sha256"] = "wrong"
             with self.assertRaises(ValueError):
                 clean.core_models()
+
+    def test_specialists_use_frozen_selection_not_guessed_eval_folder(self):
+        with tempfile.TemporaryDirectory() as temp, patch.object(clean, "OUT", Path(temp)):
+            out = Path(temp)
+            dev = out / "dev.csv"
+            dev.touch()
+            jobs = {}
+            for key, label, step, qwk in (
+                ("rudimentary_defense_v2", "D-Rudimentary-v2", "gstep400", .8196),
+                ("hotflip", "D-HotFlip", "gstep600", .8216),
+                ("injection", "D-Injection", "gstep1200", .8288),
+            ):
+                cp = out / key / step
+                cp.mkdir(parents=True)
+                (cp / "model.safetensors").touch()
+                selection = out / f"aes_{key}_checkpoint_selection_seed42/best_checkpoint.json"
+                clean.save_json(selection, {"checkpoint_name": step, "checkpoint_path": str(cp),
+                                            "clean_qwk": qwk})
+                jobs[label] = {"checkpoint": str(cp), "files": clean.checkpoint_identity(cp),
+                               "selection_sha256": clean.sha256(selection)}
+            binding = out / "aes_seed42_missing_mlm_transfers/rhi_run_binding.json"
+            ref = dict(data=str(dev), data_sha256=clean.sha256(dev), seed=42, evaluation_role="development")
+            clean.save_json(binding, dict(reference=ref, jobs=jobs, smoke=False,
+                                          mlm_used_for_selection=False, n_essays=1154))
+            with patch.dict(clean.FOLDS, valid=clean.sha256(dev)):
+                models = clean.specialists()
+                self.assertEqual(list(models), ["AT-R", "AT-H", "AT-I"])
+                self.assertEqual(Path(models["AT-I"]["checkpoint"]), cp.resolve())
+                weights = cp / "model.safetensors"
+                weights.write_bytes(b"changed")
+                with self.assertRaisesRegex(ValueError, "AT-I: checkpoint changed"):
+                    clean.specialists()
+                weights.write_bytes(b"")
+                clean.save_json(selection, {"checkpoint_name": "gstep400", "checkpoint_path": str(cp),
+                                            "clean_qwk": .8288})
+                with self.assertRaisesRegex(ValueError, "AT-I: selection differs"):
+                    clean.specialists()

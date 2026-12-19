@@ -78,24 +78,36 @@ def ablations():
 
 
 def specialists():
-    # Historical specialist selections are references, not uniform-30 paired runs.
+    # Reuse the three frozen specialist selections. The old transfer job records
+    # their file hashes before evaluation; no MLM or test metric selects weights.
+    from mlm_guided.evaluate_aes_seed42_missing_transfers import selection_paths
+
+    choices = selection_paths(OUT, OUT / "aes_paer_rhi_v3_retrained_ablations_seed42_run02")
+    binding = OUT / "aes_seed42_missing_mlm_transfers/rhi_run_binding.json"
+    history = read_json(binding)
+    ref = history["reference"]
+    if (history["smoke"] or history["mlm_used_for_selection"] or history["n_essays"] != 1154
+            or ref["seed"] != 42 or ref["data_sha256"] != FOLDS["valid"]
+            or ref["evaluation_role"] != "development" or sha256(ROOT / ref["data"]) != FOLDS["valid"]):
+        raise ValueError(f"Unexpected specialist development record: {binding}")
+
     models = {}
-    for name, suffix, qwk in (("AT-R", "rudimentary_defense_v2", .8196),
-                              ("AT-H", "hotflip_defense", .8216),
-                              ("AT-I", "injection_defense", .8288)):
-        directory = OUT / f"eval_injection_{suffix}_seed42"
-        path = directory / "run_manifest.json"
-        manifest = read_json(path)
-        summary = read_json(directory / "injection_family_summary.json")
-        if (manifest["n_essays"] != 1154 or manifest["attack"] != "injection_family"
-                or manifest["seed"] != 42 or round(summary["original_qwk"], 4) != qwk
-                or sha256(Path(manifest["data"])) != FOLDS["valid"]):
-            raise ValueError(f"Cannot verify historical baseline: {path}")
-        cp = Path(manifest["victim"]).resolve()
-        if not cp.is_relative_to(OUT):
-            raise ValueError(f"Unexpected baseline path: {cp}")
-        models[name] = {"checkpoint": str(cp), "files": checkpoint_identity(cp),
-                        "historical_manifest": sha256(path)}
+    for name, legacy, qwk in (("AT-R", "D-Rudimentary-v2", .8196),
+                              ("AT-H", "D-HotFlip", .8216),
+                              ("AT-I", "D-Injection", .8288)):
+        path, step = choices[legacy]
+        selected = read_json(path)
+        job = history["jobs"][legacy]
+        cp = (ROOT / selected["checkpoint_path"]).resolve()
+        if (not cp.is_relative_to(OUT.resolve()) or cp.name != step
+                or selected["checkpoint_name"] != step or round(selected["clean_qwk"], 4) != qwk
+                or cp != (ROOT / job["checkpoint"]).resolve() or sha256(path) != job["selection_sha256"]):
+            raise ValueError(f"{name}: selection differs from the frozen {step} record: {path}")
+        files = checkpoint_identity(cp)
+        if files != job["files"]:
+            raise ValueError(f"{name}: checkpoint changed since the historical evaluation: {cp}")
+        models[name] = {"checkpoint": str(cp), "files": files, "selection": sha256(path),
+                        "historical_binding": sha256(binding)}
     return models
 
 
